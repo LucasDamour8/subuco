@@ -1,0 +1,225 @@
+/* --- 1. THE SUBUCO COLOR PALETTE --- */
+:root {
+    --subuco-green: #28a745;
+    --hover-green: #218838;
+    --soft-green-bg: #f0fdf4;
+    --sidebar-white: #ffffff;
+    --content-bg: #f8fafb;
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+    --border-light: #edf2f7;
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* --- 2. CORE LAYOUT --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--content-bg);
+    /* Soft green glow in the background corner */
+    background-image: radial-gradient(circle at top right, #e6ffed 0%, transparent 40%);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* --- 3. WHITE SIDEBAR --- */
+.sidebar {
+    width: 260px;
+    background: var(--sidebar-white);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-right: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.sidebar-brand {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.sidebar-logo {
+    width: 130px;
+    margin-bottom: 5px;
+}
+
+.brand-subtext {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--subuco-green);
+    font-weight: 700;
+}
+
+.sidebar-nav {
+    flex-grow: 1;
+    padding: 10px 0;
+    overflow-y: auto;
+}
+
+.nav-group {
+    padding: 20px 25px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #b2bec3;
+    text-transform: uppercase;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 25px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.nav-item:hover {
+    background-color: var(--soft-green-bg);
+    color: var(--subuco-green);
+}
+
+.nav-item.active {
+    background-color: #eef9f0;
+    color: var(--subuco-green);
+    border-left-color: var(--subuco-green);
+    font-weight: 600;
+}
+
+/* --- 4. TOP NAVBAR --- */
+.top-navbar {
+    height: 75px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px); /* Glass effect */
+    border-bottom: 1px solid var(--border-light);
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+/* --- 5. DASHBOARD ELEMENTS & CARDS --- */
+.content-body {
+    padding: 40px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px;
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 30px;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--subuco-green);
+    opacity: 0.3;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* --- 6. TABLES & BUTTONS --- */
+.subuco-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.subuco-table th {
+    text-align: left;
+    padding: 15px;
+    background: var(--soft-green-bg);
+    color: var(--subuco-green);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.subuco-table td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 14px;
+}
+
+.btn-green {
+    background: var(--subuco-green);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 50px; /* Fully rounded buttons */
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-green:hover {
+    background: var(--hover-green);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+
+.logout-btn {
+    margin: 20px;
+    padding: 12px;
+    text-align: center;
+    background: #fff5f5;
+    color: #e53e3e;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.logout-btn:hover {
+    background: #feb2b2;
+}
